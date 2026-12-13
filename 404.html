@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e5484d">
+  <meta name="robots" content="noindex">
+  <title>页面不存在 · 翼龙中国</title>
+  <meta name="description" content="该页面不存在或已移动。返回翼龙中国首页，或前往 docs.pterodactyl.top 查看文档。">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <style>
+    :root {
+      color-scheme: dark;
+      --red: #e5484d;
+      --red-bright: #ff8a86;
+      --bg: #080708;
+      --line: rgba(255, 255, 255, .1);
+      --fg: #f8f4f3;
+      --muted: #b8abaa;
+      --dim: #9b8f8e;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+        "Microsoft YaHei", "Source Han Sans SC", "Noto Sans CJK SC", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      padding: 48px 20px;
+      overflow-x: hidden;
+      background: radial-gradient(ellipse at 50% -10%, #3a1417 0%, transparent 55%), var(--bg);
+      color: var(--fg);
+      font-family: var(--sans);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 45%, transparent 42%, rgba(0, 0, 0, .6) 100%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--red-bright); outline-offset: 3px; }
+
+    .ambient { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    .ambient .grid {
+      position: absolute;
+      inset: -50%;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+      background-size: 46px 46px;
+      transform: perspective(700px) rotateX(62deg) translateY(18%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 0%, transparent 68%);
+      mask-image: radial-gradient(ellipse at 50% 30%, #000 0%, transparent 68%);
+      opacity: .6;
+      animation: gridMove 24s linear infinite;
+    }
+    .orb { position: absolute; border-radius: 50%; filter: blur(90px); mix-blend-mode: screen; }
+    .orb-1 { width: 420px; height: 420px; left: -80px; top: -120px; background: var(--red); opacity: .5; animation: float1 16s ease-in-out infinite alternate; }
+    .orb-2 { width: 360px; height: 360px; right: -100px; top: 10%; background: #7a2d6b; opacity: .35; animation: float2 19s ease-in-out infinite alternate; }
+    .orb-3 { width: 300px; height: 300px; left: 55%; bottom: -160px; background: #d97757; opacity: .28; animation: float3 22s ease-in-out infinite alternate; }
+
+    @keyframes float1 { to { transform: translate(90px, 70px) scale(1.12); } }
+    @keyframes float2 { to { transform: translate(-70px, 90px) scale(.9); } }
+    @keyframes float3 { to { transform: translate(-60px, -50px) scale(1.18); } }
+    @keyframes gridMove { to { background-position: 46px 46px; } }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(14px) scale(.99); } }
+    @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(255, 138, 134, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 138, 134, 0); } }
+    @keyframes sheen { 0%, 60% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+
+    .page { position: relative; z-index: 1; width: min(100%, 680px); }
+    .card {
+      position: relative;
+      padding: clamp(26px, 5vw, 48px);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(229, 72, 77, .14), transparent 38%),
+        linear-gradient(155deg, rgba(32, 23, 24, .9), rgba(14, 11, 12, .94));
+      box-shadow: 0 32px 100px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .07), 0 0 0 1px rgba(229, 72, 77, .06);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      animation: cardIn .5s ease both;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 12%; right: 12%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--red-bright), transparent);
+      opacity: .85;
+    }
+    .card::after {
+      content: "";
+      position: absolute;
+      width: 180px; height: 180px;
+      right: -90px; top: -90px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(229, 72, 77, .22), transparent 70%);
+      pointer-events: none;
+    }
+
+    .topline { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .brand img { width: 160px; height: auto; filter: drop-shadow(0 0 16px rgba(229, 72, 77, .25)); }
+    .brand-cn { padding-left: 14px; border-left: 1px solid rgba(255, 255, 255, .2); color: var(--muted); font-size: 14px; font-weight: 600; letter-spacing: .08em; white-space: nowrap; }
+    .status {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px;
+      border: 1px solid rgba(229, 72, 77, .35);
+      border-radius: 999px;
+      background: rgba(229, 72, 77, .09);
+      color: #ffb3ae;
+      font-size: 12px; font-weight: 700; letter-spacing: .06em;
+      white-space: nowrap;
+    }
+    .status i { width: 7px; height: 7px; border-radius: 50%; background: var(--red-bright); box-shadow: 0 0 0 0 rgba(255, 138, 134, .6); animation: pulse 2s infinite; }
+
+    .eyebrow { display: flex; align-items: center; gap: 10px; margin: 36px 0 10px; color: var(--red-bright); font-size: 11px; font-weight: 800; letter-spacing: .2em; }
+    .eyebrow span { width: 22px; height: 1px; background: var(--red-bright); box-shadow: 0 0 10px var(--red-bright); }
+
+    .code {
+      display: inline-block;
+      background: linear-gradient(100deg, #ffb3ae, var(--red-bright) 40%, var(--red));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-size: clamp(64px, 13vw, 104px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -.05em;
+      filter: drop-shadow(0 0 24px rgba(229, 72, 77, .3));
+    }
+
+    h1 { margin: 12px 0 0; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.35; letter-spacing: -.01em; }
+    .notice { position: relative; margin: 18px 0 0; padding-left: 16px; color: var(--muted); }
+    .notice::before { content: ""; position: absolute; left: 0; top: .35em; bottom: .35em; width: 2px; border-radius: 2px; background: linear-gradient(var(--red-bright), var(--red)); box-shadow: 0 0 12px rgba(229, 72, 77, .5); }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+    .actions a {
+      position: relative;
+      padding: 10px 18px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 13px;
+      overflow: hidden;
+      transition: transform .2s ease, color .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .actions a:hover { transform: translateY(-2px); color: var(--fg); border-color: rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .06); box-shadow: 0 8px 20px rgba(0, 0, 0, .25); }
+    .actions a.primary { border-color: transparent; background: linear-gradient(120deg, #f05a5e, #b32127); color: #fff; box-shadow: 0 8px 24px rgba(229, 72, 77, .28); }
+    .actions a.primary::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, .28) 50%, transparent 75%); transform: translateX(-120%); animation: sheen 4.5s ease-in-out infinite; }
+    .actions a.primary:hover { background: linear-gradient(120deg, #ff6f72, #c62a30); }
+
+    footer { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--dim); font-size: 12px; line-height: 1.8; }
+    footer p { margin: 4px 0 0; }
+
+    @media (max-width: 640px) {
+      body { padding: 24px 14px; place-items: start center; }
+      .card { padding: 24px 18px; border-radius: 16px; }
+      .brand img { width: 145px; }
+      .brand-cn { padding-left: 10px; font-size: 12px; }
+      .status { padding: 5px 10px; font-size: 11px; }
+      .eyebrow { margin-top: 28px; }
+    }
+
+    @media (max-width: 380px) {
+      .brand-cn { display: none; }
+      .brand img { width: 155px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <span class="grid"></span>
+  </div>
+
+  <main class="page">
+    <div class="card">
+      <div class="topline">
+        <div class="brand">
+          <img src="assets/pterodactyl-china.svg" alt="Pterodactyl China 标识">
+          <span class="brand-cn">翼龙中国</span>
+        </div>
+        <span class="status"><i aria-hidden="true"></i>页面不存在</span>
+      </div>
+
+      <p class="eyebrow"><span aria-hidden="true"></span>404 / PAGE NOT FOUND</p>
+      <span class="code">404</span>
+      <h1>这个地址没有内容</h1>
+      <p class="notice">本站目前只有临时入口页。你访问的页面不存在或已移动；请返回首页，或直接前往文档站。</p>
+
+      <div class="actions">
+        <a class="primary" href="/">返回首页 →</a>
+        <a href="https://docs.pterodactyl.top/" target="_blank" rel="noopener">前往文档 ↗</a>
+      </div>
+
+      <footer>
+        <p>“翼龙中国” 是 Pterodactyl 的第三方汉化分支，非官方版本，不隶属于 Pterodactyl Software.</p>
+        <p>本站内容以文档站为准。Pterodactyl 依据 MIT License 发布，版权归 Pterodactyl Software 及贡献者所有。</p>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

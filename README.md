@@ -25,11 +25,12 @@ python3 -m http.server 8000
 
 本仓库为纯静态文件，`index.html` 与 `assets/` 位于仓库根目录，可直接作为 GitHub Pages 的源分支使用（Settings → Pages → Deploy from a branch → 选择对应分支与 `/ (root)`），并绑定自定义域名 `pterodactyl.top`。
 
-当前仍在测试，发布前请确认 Pages 使用的分支与域名解析。
+当前仍在测试，发布前请确认 Pages 使用的分支与域名解析。本站只有根路径页面，访问未知子路径会显示 `404.html`，不会回退到首页。
 
 ## 文件说明
 
 - `index.html` — 单文件临时页，样式内联，不依赖 JavaScript。
+- `404.html` — 未知子路径的自定义 404 页，与临时页同风格，提供返回首页和前往文档的入口。
 - `assets/pterodactyl-china.svg` — 与文档站页头一致的 Pterodactyl-China 字标。
 - `assets/favicon.svg` — 与文档站 `icon.svg` 一致的翼龙图标。
 - `assets/styles.css` — 上一版完整官网遗留样式，当前页面不引用。
